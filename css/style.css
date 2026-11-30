@@ -14,6 +14,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Medeo Mono";
+  src: url("../assets/fonts/MedeoMonoVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --night: #090b1e;
   --night-deep: #050611;
@@ -1425,13 +1433,22 @@ button { color: inherit; }
 .countdown__board { display: flex; justify-content: center; gap: 8px; max-width: 100%; }
 .countdown__unit { display: grid; justify-items: center; min-width: 54px; }
 .countdown__value {
-  font-family: "STP Display", "Arial Black", sans-serif;
+  font-family: "Medeo Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 28px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: .9;
   font-variant-numeric: tabular-nums;
 }
-.countdown__unit small { margin-top: 4px; color: rgba(255,255,255,.68); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.countdown__unit small {
+  margin-top: 4px;
+  color: rgba(255,255,255,.68);
+  font-family: "Medeo Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
 .countdown.is-final .countdown__unit:not([data-unit="seconds"]) { display: none; }
 .countdown--hero.is-final .countdown__value { font-size: 46px; color: var(--cyan); }
 .countdown--join { margin: 6px 0 8px; }
@@ -1483,6 +1500,41 @@ button { color: inherit; }
 .countdown--hero .countdown__value,
 .countdown--hero .countdown__unit small {
   text-shadow: 0 2px 8px rgba(5,6,17,.9), 0 0 16px rgba(5,6,17,.75);
+}
+
+@media (min-width: 901px) {
+  .countdown--join { justify-items: start; }
+  .countdown--join .countdown__label { text-align: left; }
+  .countdown--join .countdown__board { justify-content: flex-start; gap: clamp(28px, 2.6vw, 48px); }
+  .countdown--join .countdown__unit { min-width: 2.15ch; }
+  .countdown--hero .countdown__board { gap: 22px; }
+  .countdown--hero .countdown__unit { min-width: 2.2ch; }
+  .countdown__unit { position: relative; }
+  .countdown__unit:not(:last-child)::after {
+    content: ":";
+    position: absolute;
+    top: 0;
+    left: 100%;
+    display: grid;
+    place-items: center;
+    height: .9em;
+    font-family: "Medeo Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: rgba(255,255,255,.82);
+    pointer-events: none;
+  }
+  .countdown--hero .countdown__unit:not(:last-child)::after {
+    width: 22px;
+    font-size: 28px;
+    text-shadow: 0 2px 8px rgba(5,6,17,.9), 0 0 16px rgba(5,6,17,.75);
+  }
+  .countdown--join .countdown__unit:not(:last-child)::after {
+    width: clamp(28px, 2.6vw, 48px);
+    font-size: clamp(52px, 7vw, 104px);
+    text-shadow: 0 10px 28px rgba(0,0,0,.35);
+  }
 }
 
 @media (max-width: 540px) {
