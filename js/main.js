@@ -4,7 +4,7 @@
   const CONFIG = {
     formUrl: "https://forms.yandex.ru/cloud/6b053cd2b9e5ca32023d131e",
     loaderDuration: 1800,
-    applicationsOpenAt: Date.parse("2026-12-01T00:00:00+03:00"),
+    applicationsOpenAt: Date.parse("2026-12-01T10:00:00+03:00"),
   };
 
   const root = document.documentElement;
